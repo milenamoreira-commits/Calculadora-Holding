@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Diagnóstico Patrimonial | Moreira &amp; Gudjenian Advocacia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --gold:#C9A84C;--gold-light:#E8D5A3;--gold-pale:#FDF8EC;
+      --dark:#111111;--cream:#FDFBF7;--gray:#6B6B6B;
+      --border:#E8E0D0;--white:#FFFFFF;--green:#2D6A4F;--red:#B85C38;
+    }
+    body{background:var(--cream);font-family:"Cormorant Garamond",Georgia,serif;min-height:100vh}
+    .header{width:100%;background:var(--dark);padding:16px 32px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(0,0,0,.4)}
+    .logo-img{height:48px;width:auto;display:block}
+    .header-tag{font-family:"Jost",sans-serif;color:#666;font-size:11px;letter-spacing:2.5px;text-transform:uppercase}
+    .prog-wrap{width:100%;height:3px;background:#1e1e1e}
+    .prog-bar{height:100%;background:linear-gradient(90deg,#8B6914,var(--gold),#E8C96A);transition:width .5s cubic-bezier(.4,0,.2,1);width:0%}
+    .main{max-width:660px;margin:0 auto;padding:48px 24px 80px}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    .fade-up{animation:fadeUp .4s ease forwards}
+    .step-label{font-family:"Jost",sans-serif;font-size:11px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:16px}
+    .step-title{font-size:30px;font-weight:500;color:var(--dark);line-height:1.3;margin-bottom:10px}
+    .step-sub{font-family:"Jost",sans-serif;font-size:14px;color:var(--gray);line-height:1.7;margin-bottom:36px}
+    .opt-list{display:flex;flex-direction:column;gap:10px;margin-bottom:36px}
+    .opt-btn{background:var(--white);border:1.5px solid var(--border);border-radius:6px;padding:16px 20px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all .2s ease;font-family:"Jost",sans-serif;font-size:15px;font-weight:400;color:var(--dark);text-align:left}
+    .opt-btn:hover{border-color:var(--gold);background:var(--gold-pale);transform:translateX(5px)}
+    .opt-btn.sel{border-color:var(--gold);background:linear-gradient(135deg,#FFFDF5,#FDF8EC)}
+    .radio{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--gold);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s}
+    .radio.on{background:var(--gold)}
+    .radio.on::after{content:"";width:7px;height:7px;background:#fff;border-radius:50%}
+    .nav{display:flex;justify-content:space-between;align-items:center}
+    .btn-back{background:none;border:none;font-family:"Jost",sans-serif;font-size:13px;color:var(--gray);cursor:pointer;letter-spacing:1px;text-decoration:underline;text-underline-offset:4px}
+    .btn-next{background:var(--dark);color:var(--gold-light);border:none;border-radius:6px;padding:15px 40px;font-family:"Jost",sans-serif;font-size:13px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;cursor:pointer;transition:all .2s}
+    .btn-next:hover{background:#222;transform:translateY(-1px)}
+    .btn-next:disabled{opacity:.3;cursor:not-allowed;transform:none}
+    .res-tag{display:inline-flex;align-items:center;gap:8px;border-radius:100px;padding:6px 18px;font-family:"Jost",sans-serif;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:22px}
+    .res-title{font-size:30px;font-weight:500;color:var(--dark);line-height:1.35;margin-bottom:18px}
+    .res-body{font-family:"Jost",sans-serif;font-size:14px;color:#555;line-height:1.85;margin-bottom:32px}
+    .sec-divider{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+    .sec-divider-line{flex:1;height:1px;background:var(--border)}
+    .sec-divider-txt{font-family:"Cormorant Garamond",serif;font-size:12px;color:var(--gold);letter-spacing:3px;text-transform:uppercase;white-space:nowrap}
+    .benefit{display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-bottom:1px solid #F0EAE0;font-family:"Jost",sans-serif;font-size:14px;color:#444;line-height:1.5}
+    .bdot{width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:6px}
+    .sim-box{background:var(--white);border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin:36px 0}
+    .sim-header{background:var(--dark);padding:22px 28px}
+    .sim-header h3{color:var(--gold);font-size:18px;font-weight:500;letter-spacing:.5px;margin-bottom:4px}
+    .sim-header p{font-family:"Jost",sans-serif;font-size:13px;color:#888}
+    .sim-body{padding:28px}
+    .sim-inputs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px}
+    .sim-field label{display:block;font-family:"Jost",sans-serif;font-size:11px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:8px}
+    .sim-field input{width:100%;border:1.5px solid var(--border);border-radius:6px;padding:13px 16px;font-family:"Jost",sans-serif;font-size:15px;color:var(--dark);background:var(--cream);outline:none;transition:border .2s}
+    .sim-field input:focus{border-color:var(--gold);background:var(--white)}
+    .sim-field input::placeholder{color:#BBB}
+    .sim-result{display:none}
+    .sim-result.show{display:block;animation:fadeUp .4s ease}
+    .compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+    .compare-card{border-radius:8px;padding:22px 20px}
+    .compare-card.holding{background:linear-gradient(135deg,#F0F7F3,#E8F4EE);border:1.5px solid #A8D5BC}
+    .compare-card.sem{background:#FEF5F2;border:1.5px solid #F0C4B4}
+    .cc-label{font-family:"Jost",sans-serif;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:14px}
+    .compare-card.holding .cc-label{color:var(--green)}
+    .compare-card.sem .cc-label{color:var(--red)}
+    .cc-val{font-size:26px;font-weight:600;margin-bottom:4px}
+    .compare-card.holding .cc-val{color:var(--green)}
+    .compare-card.sem .cc-val{color:var(--red)}
+    .cc-sub{font-family:"Jost",sans-serif;font-size:12px;color:var(--gray)}
+    .economy-banner{background:linear-gradient(135deg,var(--dark),#222);border-radius:8px;padding:22px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:24px}
+    .econ-label{font-family:"Jost",sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-light);margin-bottom:6px}
+    .econ-val{font-size:32px;font-weight:600;color:var(--gold)}
+    .econ-sub{font-family:"Jost",sans-serif;font-size:12px;color:#888;margin-top:3px}
+    .pct-num{font-size:52px;font-weight:300;color:var(--gold);line-height:1}
+    .pct-sym{font-family:"Jost",sans-serif;font-size:22px;color:var(--gold-light)}
+    .pct-label{font-family:"Jost",sans-serif;font-size:11px;color:#666;letter-spacing:1px;margin-top:2px;text-align:right}
+    .breakdown-toggle{width:100%;background:none;border:1.5px solid var(--border);border-radius:6px;padding:13px 18px;font-family:"Jost",sans-serif;font-size:13px;color:var(--gray);cursor:pointer;text-align:left;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;transition:all .2s}
+    .breakdown-toggle:hover{border-color:var(--gold);color:var(--dark)}
+    .breakdown-toggle .arrow{transition:transform .2s}
+    .breakdown-toggle.open .arrow{transform:rotate(180deg)}
+    .breakdown-content{display:none;background:var(--cream);border:1.5px solid var(--border);border-radius:6px;overflow:hidden;margin-bottom:16px}
+    .breakdown-content.show{display:block}
+    .tax-row{display:flex;justify-content:space-between;align-items:center;padding:11px 18px;border-bottom:1px solid var(--border);font-family:"Jost",sans-serif;font-size:13px}
+    .tax-row:last-child{border-bottom:none}
+    .tax-name{color:var(--gray)}
+    .tax-val{color:var(--dark);font-weight:500}
+    .tax-row.total{background:#F5F0E8}
+    .tax-row.total .tax-name{color:var(--dark);font-weight:500}
+    .tax-row.total .tax-val{color:var(--gold);font-size:15px;font-weight:600}
+    .annual-table{width:100%;border-collapse:collapse;font-family:"Jost",sans-serif;font-size:13px;margin-top:8px}
+    .annual-table th{background:var(--dark);color:var(--gold-light);padding:11px 14px;text-align:left;font-weight:500;letter-spacing:1px;font-size:11px;text-transform:uppercase}
+    .annual-table td{padding:10px 14px;border-bottom:1px solid var(--border);color:var(--dark)}
+    .annual-table tr:nth-child(even) td{background:#FDFBF7}
+    .annual-table .econ-cell{color:var(--green);font-weight:500}
+    .annual-table .year-cell{font-weight:600;color:var(--gold)}
+    .sim-note{font-family:"Jost",sans-serif;font-size:11px;color:#BBB;margin-top:20px;line-height:1.7;padding-top:16px;border-top:1px solid var(--border)}
+    .btn-cta{width:100%;background:linear-gradient(135deg,var(--gold),#9A7030);color:var(--white);border:none;border-radius:6px;padding:18px 40px;font-family:"Jost",sans-serif;font-size:13px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;cursor:pointer;transition:all .25s}
+    .btn-cta:hover{opacity:.9;transform:translateY(-2px);box-shadow:0 10px 30px rgba(201,168,76,.35)}
+    .btn-cta:disabled{opacity:.4;cursor:not-allowed;transform:none}
+    .form-box{background:var(--white);border:1.5px solid var(--border);border-radius:10px;padding:32px 28px;margin-top:8px}
+    .form-title{font-size:24px;font-weight:500;color:var(--dark);margin-bottom:6px}
+    .form-sub{font-family:"Jost",sans-serif;font-size:13px;color:var(--gray);margin-bottom:24px;line-height:1.7}
+    .form-input{width:100%;border:1.5px solid var(--border);border-radius:6px;padding:14px 16px;font-family:"Jost",sans-serif;font-size:15px;color:var(--dark);background:var(--cream);outline:none;transition:all .2s;margin-bottom:12px}
+    .form-input:focus{border-color:var(--gold);background:var(--white)}
+    .lgpd-box{background:#FAFAF8;border:1px solid var(--border);border-radius:6px;padding:16px 18px;margin-bottom:18px;display:flex;gap:12px;align-items:flex-start}
+    .lgpd-box input[type=checkbox]{margin-top:3px;accent-color:var(--gold);width:16px;height:16px;flex-shrink:0;cursor:pointer}
+    .lgpd-text{font-family:"Jost",sans-serif;font-size:12px;color:#777;line-height:1.7}
+    .lgpd-text strong{color:var(--dark)}
+    /* Status de envio */
+    .sync-status{font-family:"Jost",sans-serif;font-size:12px;margin-top:10px;text-align:center;min-height:18px;transition:all .3s}
+    .sync-status.sending{color:var(--gold)}
+    .sync-status.ok{color:var(--green)}
+    .sync-status.err{color:var(--red)}
+    .success-box{background:linear-gradient(135deg,#FFFDF5,#FDF8EC);border:1.5px solid var(--gold);border-radius:10px;padding:40px 28px;text-align:center}
+    .success-icon{font-size:38px;color:var(--gold);margin-bottom:16px}
+    .success-title{font-size:26px;font-weight:500;color:var(--dark);margin-bottom:10px}
+    .success-text{font-family:"Jost",sans-serif;font-size:14px;color:var(--gray);line-height:1.7}
+    .btn-restart{background:none;border:none;font-family:"Jost",sans-serif;font-size:13px;color:var(--gray);cursor:pointer;text-decoration:underline;text-underline-offset:4px;margin-top:28px;display:block;width:100%;text-align:center;letter-spacing:1px}
+    .disclaimer{font-family:"Jost",sans-serif;font-size:11px;color:#C0B8B0;margin-top:24px;text-align:center;line-height:1.8}
+    /* ADMIN */
+    #adminPanel{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:9999;overflow-y:auto;padding:24px}
+    .admin-card{background:#1A1A1A;border-radius:12px;max-width:960px;margin:0 auto;padding:32px}
+    .admin-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid #2a2a2a}
+    .admin-title{font-family:"Cormorant Garamond",serif;font-size:24px;color:var(--gold)}
+    .admin-sub{font-family:"Jost",sans-serif;font-size:12px;color:#555;margin-top:4px}
+    .admin-close{background:none;border:1px solid #333;color:#777;padding:8px 16px;border-radius:4px;cursor:pointer;font-family:"Jost",sans-serif;font-size:12px;letter-spacing:1px}
+    .admin-close:hover{border-color:var(--gold);color:var(--gold)}
+    .admin-actions{display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+    .btn-admin{background:none;border:1.5px solid var(--gold);color:var(--gold);padding:10px 22px;border-radius:4px;cursor:pointer;font-family:"Jost",sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;transition:all .2s}
+    .btn-admin:hover{background:var(--gold);color:var(--dark)}
+    .btn-admin.danger{border-color:#B85C38;color:#B85C38}
+    .btn-admin.danger:hover{background:#B85C38;color:white}
+    .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:24px}
+    .stat-card{background:#111;border:1px solid #2a2a2a;border-radius:8px;padding:16px;text-align:center}
+    .stat-num{font-size:28px;font-weight:500;color:var(--gold)}
+    .stat-label{font-family:"Jost",sans-serif;font-size:10px;color:#555;letter-spacing:1px;text-transform:uppercase;margin-top:4px}
+    .leads-table{width:100%;border-collapse:collapse;font-family:"Jost",sans-serif;font-size:12px}
+    .leads-table th{background:#111;color:#666;padding:10px 12px;text-align:left;font-weight:500;letter-spacing:1px;text-transform:uppercase;font-size:10px;position:sticky;top:0}
+    .leads-table td{padding:10px 12px;border-bottom:1px solid #222;color:#BBB;vertical-align:middle}
+    .leads-table tr:hover td{background:#1e1e1e}
+    .tag-badge{display:inline-block;padding:2px 10px;border-radius:100px;font-size:10px;letter-spacing:1px}
+    .tag-holding_forte{background:rgba(201,168,76,.15);color:var(--gold)}
+    .tag-holding_moderado{background:rgba(201,168,76,.1);color:#B8923E}
+    .tag-holding_patrimonial{background:rgba(201,168,76,.1);color:#9A7030}
+    .tag-blindagem_urgente{background:rgba(184,92,56,.15);color:#B85C38}
+    .tag-sucessorio{background:rgba(45,106,79,.15);color:#4A7C59}
+    .tag-alternativas{background:rgba(100,100,100,.15);color:#777}
+    .sheets-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(45,106,79,.15);border:1px solid #2D6A4F;color:#4A9E6F;padding:3px 10px;border-radius:100px;font-size:10px;letter-spacing:1px}
+    .sheets-badge.pending{background:rgba(184,92,56,.1);border-color:#B85C38;color:#B85C38}
+    .empty-state{text-align:center;padding:48px;color:#444;font-family:"Jost",sans-serif;font-size:14px}
+    .table-wrap{overflow-x:auto;border-radius:8px;border:1px solid #222}
+    #adminSearch{width:100%;background:#111;border:1px solid #2a2a2a;border-radius:6px;padding:10px 16px;color:#CCC;font-family:"Jost",sans-serif;font-size:13px;outline:none;margin-bottom:14px}
+    #adminSearch:focus{border-color:var(--gold)}
+    #adminSearch::placeholder{color:#444}
+    .config-box{background:#111;border:1px solid #2a2a2a;border-radius:8px;padding:20px;margin-bottom:20px}
+    .config-label{font-family:"Jost",sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+    .config-input{width:100%;background:#0a0a0a;border:1px solid #333;border-radius:4px;padding:10px 14px;color:#CCC;font-family:"Jost",sans-serif;font-size:13px;outline:none}
+    .config-input:focus{border-color:var(--gold)}
+    .config-note{font-family:"Jost",sans-serif;font-size:11px;color:#444;margin-top:8px;line-height:1.6}
+    @media(max-width:480px){
+      .header{padding:12px 16px}
+      .logo-img{height:36px}
+      .header-tag{display:none}
+      .main{padding:28px 16px 60px}
+      .step-title{font-size:24px}
+      .sim-inputs{grid-template-columns:1fr}
+      .compare-grid{grid-template-columns:1fr}
+      .economy-banner{flex-direction:column;text-align:center}
+      .pct-label{text-align:center}
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <img src="data:image/png;base64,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" alt="MMG Advogados" class="logo-img"/>
+  <div class="header-tag">Diagnóstico Patrimonial</div>
+</header>
+<div class="prog-wrap"><div class="prog-bar" id="prog"></div></div>
+<main class="main" id="app"></main>
+
+<!-- ADMIN PANEL -->
+<div id="adminPanel">
+  <div class="admin-card">
+    <div class="admin-header">
+      <div>
+        <div class="admin-title">Painel de Leads</div>
+        <div class="admin-sub">Diagnóstico Patrimonial — Moreira &amp; Gudjenian Advocacia</div>
+      </div>
+      <button class="admin-close" onclick="closeAdmin()">✕ Fechar</button>
+    </div>
+
+    <!-- Config Google Sheets -->
+    <div class="config-box">
+      <div class="config-label">Google Sheets — URL do Web App</div>
+      <input class="config-input" id="sheetsUrl" type="text" placeholder="Cole aqui a URL do seu Google Apps Script Web App..."/>
+      <div class="config-note">
+        Cole a URL gerada ao implantar o Apps Script. Será salva automaticamente no navegador.<br>
+        <strong style="color:#666">Exemplo:</strong> <span style="color:#555">https://script.google.com/macros/s/AKfy.../exec</span>
+      </div>
+    </div>
+
+    <div class="stats-grid" id="adminStats"></div>
+    <div class="admin-actions">
+      <button class="btn-admin" onclick="exportCSV()">⬇ Exportar CSV</button>
+      <button class="btn-admin" onclick="exportJSON()">⬇ Exportar JSON</button>
+      <button class="btn-admin" onclick="retrySend()">↺ Reenviar falhas</button>
+      <button class="btn-admin danger" onclick="clearLeads()">✕ Limpar dados</button>
+    </div>
+    <input type="text" id="adminSearch" placeholder="Buscar por nome, telefone ou diagnóstico..." oninput="renderTable()"/>
+    <div class="table-wrap"><div id="leadsTable"></div></div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════
+//  CONFIG
+// ══════════════════════════════════════════════════
+const WHATSAPP = "5511988565898";
+const DB_KEY   = "mmg_leads_v1";
+const URL_KEY  = "mmg_sheets_url";
+
+// ══════════════════════════════════════════════════
+//  DATABASE
+// ══════════════════════════════════════════════════
+const db = {
+  load()   { try { return JSON.parse(localStorage.getItem(DB_KEY)||"[]"); } catch{ return []; } },
+  save(l)  { localStorage.setItem(DB_KEY, JSON.stringify(l)); },
+  add(lead){
+    const l = db.load();
+    l.unshift({ ...lead, id:Date.now(), createdAt:new Date().toISOString(), sentToSheets:false });
+    db.save(l); return l[0];
+  },
+  markSent(id){
+    const l = db.load().map(x => x.id===id ? {...x, sentToSheets:true} : x);
+    db.save(l);
+  }
+};
+
+function getSheetsUrl() {
+  return localStorage.getItem(URL_KEY) || "";
+}
+function setSheetsUrl(url) {
+  localStorage.setItem(URL_KEY, url.trim());
+}
+
+// ══════════════════════════════════════════════════
+//  SEND TO SHEETS
+// ══════════════════════════════════════════════════
+async function sendToSheets(lead, statusEl) {
+  const url = getSheetsUrl();
+  if (!url) return false;
+  if (statusEl) { statusEl.textContent = "⏳ Enviando para Google Sheets..."; statusEl.className = "sync-status sending"; }
+  try {
+    // Usa GET com params (evita problema de CORS com POST no Apps Script)
+    const params = new URLSearchParams({
+      nome:             lead.nome             || "",
+      telefone:         lead.telefone         || "",
+      email:            lead.email            || "",
+      diagnostico:      lead.diagnostico      || "",
+      diagnosticoLabel: lead.diagnosticoLabel || "",
+      rendaSimulada:    lead.rendaSimulada    || "",
+      economiaMensal:   lead.economiaMensal   || "",
+      economiaAnual:    lead.economiaAnual    || "",
+      lgpdConsent:      String(lead.lgpdConsent),
+      source:           lead.source          || window.location.href,
+    });
+    const res = await fetch(`${url}?${params}`, { method:"GET", mode:"no-cors" });
+    db.markSent(lead.id);
+    if (statusEl) { statusEl.textContent = "✓ Salvo no Google Sheets"; statusEl.className = "sync-status ok"; }
+    return true;
+  } catch(e) {
+    if (statusEl) { statusEl.textContent = "⚠ Salvo localmente (Sheets indisponível)"; statusEl.className = "sync-status err"; }
+    return false;
+  }
+}
+
+async function retrySend() {
+  const url = getSheetsUrl();
+  if (!url) { alert("Configure a URL do Google Sheets no painel."); return; }
+  const leads = db.load().filter(l => !l.sentToSheets);
+  if (!leads.length) { alert("Nenhum lead pendente de envio."); return; }
+  for (const l of leads) await sendToSheets(l, null);
+  alert(`${leads.length} lead(s) reenviado(s).`);
+  renderStats(); renderTable();
+}
+
+// ══════════════════════════════════════════════════
+//  STEPS
+// ══════════════════════════════════════════════════
+const steps = [
+  { id:"patrimonio", title:"Qual é o seu patrimônio total estimado?", sub:"Considere imóveis, empresa(s), investimentos e outros bens", opts:[
+    {l:"Até R$ 500 mil",v:1},{l:"R$ 500 mil a R$ 1,5 milhão",v:2},
+    {l:"R$ 1,5 milhão a R$ 5 milhões",v:3},{l:"Acima de R$ 5 milhões",v:4}
+  ]},
+  { id:"empresa", title:"Você possui empresa(s) ativa(s)?", sub:"MEI, Ltda, SA ou participação societária em qualquer porte", opts:[
+    {l:"Sim, sou sócio(a) ou proprietário(a)",v:2},{l:"Não possuo empresa",v:0}
+  ]},
+  { id:"imoveis", title:"Quantos imóveis você possui?", sub:"Residenciais, comerciais, terrenos ou rurais", opts:[
+    {l:"Nenhum",v:0},{l:"1 imóvel",v:1},{l:"2 a 4 imóveis",v:2},{l:"5 ou mais imóveis",v:3}
+  ]},
+  { id:"aluguel", title:"Você recebe renda de aluguéis?", sub:"Renda passiva proveniente de imóveis próprios", opts:[
+    {l:"Sim — tenho renda de aluguéis",v:2},{l:"Não recebo aluguéis",v:0}
+  ]},
+  { id:"filhos", title:"Você tem filhos ou herdeiros?", sub:"Filhos biológicos, adotivos ou dependentes econômicos", opts:[
+    {l:"Não tenho filhos",v:0},{l:"Tenho filhos menores de idade",v:2},
+    {l:"Tenho filhos maiores de idade",v:2},{l:"Tenho filhos de relacionamentos diferentes",v:3}
+  ]},
+  { id:"estadoCivil", title:"Qual o seu estado civil?", sub:"O regime de bens afeta diretamente o planejamento patrimonial", opts:[
+    {l:"Solteiro(a)",v:0},{l:"Casado(a) — comunhão parcial",v:1},
+    {l:"Casado(a) — comunhão universal",v:2},{l:"Casado(a) — separação de bens",v:1},
+    {l:"União estável",v:2},{l:"Divorciado(a) / Separado(a)",v:1}
+  ]},
+  { id:"dividas", title:"Você possui dívidas ou passivos relevantes?", sub:"Financiamentos, garantias, avais ou dívidas empresariais", opts:[
+    {l:"Não tenho dívidas relevantes",v:0},{l:"Tenho financiamentos imobiliários",v:1},
+    {l:"Tenho dívidas empresariais ou garantias",v:3},{l:"Estou em processo de recuperação ou renegociação",v:4}
+  ]},
+  { id:"planejamento", title:"Você já tem planejamento sucessório?", sub:"Testamento, doação com usufruto, seguro de vida ou previdência", opts:[
+    {l:"Sim, já tenho planejamento estruturado",v:0},{l:"Tenho algo, mas está incompleto",v:1},
+    {l:"Não tenho nenhum planejamento",v:2}
+  ]},
+];
+
+const RESULTS = {
+  holding_forte:{icon:"◈",tag:"Holding é altamente recomendada",tagBg:"linear-gradient(135deg,#FDF8EC,#FFFDF5)",tagBorder:"#C9A84C",tagColor:"#C9A84C",headline:"Seu patrimônio está exposto. A holding é a blindagem certa para você.",body:"Com base no seu perfil, você possui múltiplos vetores de risco patrimonial: volume de bens, estrutura empresarial, herdeiros e passivos. A constituição de uma holding familiar ou patrimonial é a estratégia mais eficiente para proteção, planejamento sucessório e otimização fiscal.",bens:["Proteção de imóveis e participações societárias","Planejamento sucessório sem inventário","Redução significativa no ITCMD","Gestão centralizada do patrimônio familiar","Blindagem contra dívidas empresariais pessoais"],showSim:true,cta:"Quero estruturar minha holding"},
+  holding_moderado:{icon:"◇",tag:"Holding é recomendada",tagBg:"linear-gradient(135deg,#FDF8EC,#FFFDF5)",tagBorder:"#C9A84C",tagColor:"#C9A84C",headline:"Seu perfil aponta para necessidade de estruturação patrimonial.",body:"Você possui indicadores relevantes que justificam a análise aprofundada de uma holding. A holding familiar ou patrimonial pode ser a melhor estratégia — mas é preciso avaliar o custo-benefício com precisão.",bens:["Organização patrimonial e sucessória","Proteção contra litígios e separações","Possível redução de carga tributária sobre aluguéis","Facilitação na transmissão de bens aos herdeiros"],showSim:true,cta:"Quero uma análise personalizada"},
+  holding_patrimonial:{icon:"◆",tag:"Holding patrimonial indicada",tagBg:"linear-gradient(135deg,#FDF8EC,#FFFDF5)",tagBorder:"#C9A84C",tagColor:"#C9A84C",headline:"Sua renda de aluguéis pode ser significativamente otimizada.",body:"Proprietários com múltiplos imóveis e renda de aluguel frequentemente pagam IRPF mais alto do que precisariam. A holding patrimonial permite tributar os aluguéis pela pessoa jurídica, com alíquotas menores e maior proteção dos ativos.",bens:["Redução da carga tributária sobre aluguéis","Proteção dos imóveis em estrutura jurídica separada","Planejamento para transmissão sem inventário","Gestão profissionalizada do portfólio imobiliário"],showSim:true,cta:"Quero otimizar meu portfólio imobiliário"},
+  blindagem_urgente:{icon:"⬡",tag:"Atenção: blindagem patrimonial prioritária",tagBg:"#FEF3EF",tagBorder:"#B85C38",tagColor:"#B85C38",headline:"Antes da holding, sua situação exige blindagem urgente.",body:"Quando há dívidas relevantes ou passivos em negociação, a constituição de holding pode ser interpretada como fraude à execução. O caminho correto passa por uma avaliação estratégica antes de qualquer movimentação patrimonial.",bens:["Análise de risco jurídico antes de qualquer movimentação","Estratégias legítimas de proteção dentro dos limites da lei","Avaliação de bens impenhoráveis (bem de família, VGBL etc.)","Planejamento para regularização e reestruturação futura"],showSim:false,cta:"Quero uma avaliação de risco urgente"},
+  sucessorio:{icon:"○",tag:"Planejamento sucessório é a prioridade",tagBg:"#F0F7F3",tagBorder:"#4A7C59",tagColor:"#4A7C59",headline:"Garantir o futuro dos seus herdeiros é a prioridade agora.",body:"Para o seu perfil atual, a holding pode não ser o instrumento mais custo-eficiente. Existem estratégias mais acessíveis e igualmente eficazes para proteger seus filhos e facilitar a transmissão do patrimônio.",bens:["Testamento estruturado para proteção dos herdeiros","Seguro de vida como instrumento sucessório","Previdência privada VGBL com cláusulas protetivas","Doação com reserva de usufruto"],showSim:false,cta:"Quero estruturar meu planejamento sucessório"},
+  alternativas:{icon:"◯",tag:"Proteções patrimoniais alternativas",tagBg:"#F5F5F3",tagBorder:"#9B9490",tagColor:"#6B6B6B",headline:"Holding pode não ser o instrumento mais indicado agora.",body:"Com base no seu perfil atual, existem instrumentos mais simples e custo-eficientes para sua proteção patrimonial. Isso não significa que a holding seja descartada — mas o momento e a estrutura certos fazem toda a diferença.",bens:["Declaração de bem de família para imóvel residencial","Seguro de vida e previdência privada (VGBL)","Regime de bens adequado ao seu estado civil","Contratos com cláusulas protetivas de responsabilidade"],showSim:false,cta:"Quero entender minhas opções"},
+};
+
+// STATE
+let cur=0,answers={},selLabel=null,selVal=null,phase="steps";
+let _nome="",_simRendaStr="",_simVenalStr="",_simEcoMes="",_simEcoAno="";
+
+function resultKey(){
+  const s=Object.values(answers).reduce((a,b)=>a+b,0),
+        p=answers.patrimonio||0,d=answers.dividas||0,
+        e=answers.empresa||0,im=answers.imoveis||0,
+        al=answers.aluguel||0,fi=answers.filhos||0;
+  if(s>=12||p>=3||(e>=2&&fi>=2)) return "holding_forte";
+  if(s>=7||(p>=2&&(e>=2||fi>=2||im>=2))) return "holding_moderado";
+  if(d>=4) return "blindagem_urgente";
+  if(al>=2&&im>=2) return "holding_patrimonial";
+  if(fi>=2&&p<=1) return "sucessorio";
+  return "alternativas";
+}
+
+// TAX
+function parseBRL(s){ return parseFloat((s||"").replace(/\./g,"").replace(",","."))||0; }
+function irpfMensal(r){
+  for(const [ate,aliq,ded] of [[2259.2,0,0],[2826.65,.075,169.44],[3751.05,.15,381.44],[4664.68,.225,662.77],[Infinity,.275,896]])
+    if(r<=ate) return Math.max(0,r*aliq-ded);
+  return 0;
+}
+function calcTaxes(renda,venal){
+  const pis=renda*.0065,cofins=renda*.03,base=renda*.32,
+        irpj=base*.15,adic=Math.max(0,base-20000)*.1,csll=base*.09,
+        totalH=pis+cofins+irpj+adic+csll,totalS=irpfMensal(renda),
+        itbi=venal*.03,abertura=15000;
+  return {pis,cofins,irpj,adic,csll,totalH,totalS,ecoMes:totalS-totalH,ecoAno:(totalS-totalH)*12,itbi,abertura};
+}
+function fmt(v){ return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:2}); }
+function pct(a,b){ return b?((a/b)*100).toFixed(0):"0"; }
+
+function simHTML(){
+  return `<div class="sim-box">
+    <div class="sim-header"><h3>Simulador de Economia Tributária</h3><p>Veja quanto você pode economizar anualmente com uma holding</p></div>
+    <div class="sim-body">
+      <div class="sim-inputs">
+        <div class="sim-field"><label>Renda mensal de aluguéis</label><input type="text" id="simRenda" placeholder="Ex: 15.000,00" oninput="calcSim()"/></div>
+        <div class="sim-field"><label>Valor venal dos imóveis</label><input type="text" id="simVenal" placeholder="Ex: 1.200.000,00" oninput="calcSim()"/></div>
+      </div>
+      <div class="sim-result" id="simResult"></div>
+    </div>
+  </div>`;
+}
+
+function calcSim(){
+  _simRendaStr=document.getElementById("simRenda")?.value||"";
+  _simVenalStr=document.getElementById("simVenal")?.value||"";
+  const renda=parseBRL(_simRendaStr),venal=parseBRL(_simVenalStr);
+  const el=document.getElementById("simResult");
+  if(!el||renda<=0){if(el)el.classList.remove("show");return;}
+  const t=calcTaxes(renda,venal);
+  _simEcoMes=t.ecoMes>0?fmt(t.ecoMes):"";
+  _simEcoAno=t.ecoAno>0?fmt(t.ecoAno):"";
+  const pctE=t.totalS>0?((t.ecoMes/t.totalS)*100).toFixed(0):0;
+  let rows="";
+  for(let i=1;i<=5;i++){
+    const sA=t.totalS*12*i,cA=(t.totalH*12*i)+(i===1?t.itbi+t.abertura:0),eA=sA-cA;
+    rows+=`<tr><td class="year-cell">${i}º ano</td><td>${fmt(cA)}</td><td>${fmt(sA)}</td><td class="econ-cell">${eA>0?fmt(eA):"—"}</td></tr>`;
+  }
+  el.innerHTML=`
+    <div class="compare-grid">
+      <div class="compare-card holding"><div class="cc-label">Com Holding · Mensal</div><div class="cc-val">${fmt(t.totalH)}</div><div class="cc-sub">PJ — Lucro Presumido</div></div>
+      <div class="compare-card sem"><div class="cc-label">Sem Holding · Mensal</div><div class="cc-val">${fmt(t.totalS)}</div><div class="cc-sub">PF — IRPF progressivo</div></div>
+    </div>
+    ${t.ecoMes>0?`<div class="economy-banner">
+      <div><div class="econ-label">Economia estimada</div><div class="econ-val">${fmt(t.ecoMes)} / mês</div><div class="econ-sub">${fmt(t.ecoAno)} por ano</div></div>
+      <div><div><span class="pct-num">${pctE}</span><span class="pct-sym">%</span></div><div class="pct-label">menos imposto</div></div>
+    </div>`:`<div style="background:#F5F0E8;border-radius:8px;padding:16px 20px;margin-bottom:20px;font-family:'Jost',sans-serif;font-size:13px;color:#6B6B6B;">⚠️ Para esta faixa de renda, a holding pode não gerar economia tributária imediata. A vantagem principal é a proteção patrimonial e sucessória.</div>`}
+    <button class="breakdown-toggle" id="bdBtn" onclick="toggleBd()">Ver detalhamento dos impostos <span class="arrow">▾</span></button>
+    <div class="breakdown-content" id="bdContent">
+      <div style="display:grid;grid-template-columns:1fr 1fr">
+        <div style="border-right:1px solid var(--border)">
+          <div style="padding:10px 18px;font-family:'Jost',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--green);border-bottom:1px solid var(--border)">Com Holding</div>
+          <div class="tax-row"><span class="tax-name">PIS (0,65%)</span><span class="tax-val">${fmt(t.pis)}</span></div>
+          <div class="tax-row"><span class="tax-name">COFINS (3%)</span><span class="tax-val">${fmt(t.cofins)}</span></div>
+          <div class="tax-row"><span class="tax-name">IRPJ (4,8%)</span><span class="tax-val">${fmt(t.irpj)}</span></div>
+          ${t.adic>0?`<div class="tax-row"><span class="tax-name">Adic. IRPJ</span><span class="tax-val">${fmt(t.adic)}</span></div>`:""}
+          <div class="tax-row"><span class="tax-name">CSLL (2,88%)</span><span class="tax-val">${fmt(t.csll)}</span></div>
+          <div class="tax-row total"><span class="tax-name">Total mensal</span><span class="tax-val">${fmt(t.totalH)}</span></div>
+        </div>
+        <div>
+          <div style="padding:10px 18px;font-family:'Jost',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--red);border-bottom:1px solid var(--border)">Sem Holding</div>
+          <div class="tax-row"><span class="tax-name">IRPF progressivo</span><span class="tax-val">${fmt(t.totalS)}</span></div>
+          <div class="tax-row"><span class="tax-name">Alíquota efetiva</span><span class="tax-val">${pct(t.totalS,renda)}%</span></div>
+          <div class="tax-row total"><span class="tax-name">Total mensal</span><span class="tax-val" style="color:var(--red)">${fmt(t.totalS)}</span></div>
+        </div>
+      </div>
+      ${venal>0?`<div style="padding:12px 18px;background:#FDF8EC;border-top:1px solid var(--border);font-family:'Jost',sans-serif;font-size:12px;color:var(--gray)"><strong style="color:var(--dark)">Custo único:</strong> ITBI ${fmt(t.itbi)} + Abertura ~R$ 15.000 = <strong style="color:var(--dark)">${fmt(t.itbi+t.abertura)}</strong> &nbsp;·&nbsp; Payback: <strong style="color:var(--gold)">${t.ecoMes>0?Math.ceil((t.itbi+t.abertura)/t.ecoMes)+" meses":"—"}</strong></div>`:""}
+    </div>
+    ${venal>0?`<div style="margin-top:16px"><div style="font-family:'Cormorant Garamond',serif;font-size:13px;color:var(--gold);letter-spacing:3px;text-transform:uppercase;text-align:center;margin-bottom:12px">Projeção 5 anos</div><div style="overflow-x:auto"><table class="annual-table"><thead><tr><th>Período</th><th>Com Holding</th><th>Sem Holding</th><th>Economia acumulada</th></tr></thead><tbody>${rows}</tbody></table></div></div>`:"" }
+    <p class="sim-note">Lucro Presumido: PIS 0,65% · COFINS 3% · IRPJ 15% s/32% · CSLL 9% s/32% · ITBI 3% · Tabela IRPF 2024. Simulação ilustrativa — valores reais dependem de análise individualizada.</p>`;
+  el.classList.add("show");
+}
+
+function toggleBd(){
+  document.getElementById("bdBtn")?.classList.toggle("open");
+  document.getElementById("bdContent")?.classList.toggle("show");
+}
+
+// RENDER
+function render(){
+  const app=document.getElementById("app"),prog=document.getElementById("prog");
+  if(phase==="steps"){
+    prog.style.width=(cur/steps.length*100)+"%";
+    const s=steps[cur];
+    app.innerHTML=`<div class="fade-up">
+      <div class="step-label">Pergunta ${cur+1} de ${steps.length}</div>
+      <h2 class="step-title">${s.title}</h2>
+      <p class="step-sub">${s.sub}</p>
+      <div class="opt-list">${s.opts.map((o,i)=>`<button class="opt-btn${selLabel===o.l?" sel":""}" onclick="pick(${i})"><div class="radio${selLabel===o.l?" on":""}"></div>${o.l}</button>`).join("")}</div>
+      <div class="nav">
+        ${cur>0?`<button class="btn-back" onclick="goBack()">← Voltar</button>`:`<span></span>`}
+        <button class="btn-next" onclick="goNext()" ${selVal===null?"disabled":""}>
+          ${cur===steps.length-1?"Ver diagnóstico →":"Continuar →"}
+        </button>
+      </div>
+      <p class="disclaimer">Esta ferramenta tem caráter informativo e não constitui assessoria jurídica.</p>
+    </div>`;
+  }
+  else if(phase==="result"){
+    prog.style.width="100%";
+    const rk=resultKey(),r=RESULTS[rk];
+    app.innerHTML=`<div class="fade-up">
+      <div class="res-tag" style="background:${r.tagBg};border:1px solid ${r.tagBorder};color:${r.tagColor}">${r.icon} ${r.tag}</div>
+      <h2 class="res-title">${r.headline}</h2>
+      <p class="res-body">${r.body}</p>
+      <div class="sec-divider"><div class="sec-divider-line"></div><span class="sec-divider-txt">O que isso inclui</span><div class="sec-divider-line"></div></div>
+      <div style="margin-bottom:8px">${r.bens.map(b=>`<div class="benefit"><div class="bdot"></div>${b}</div>`).join("")}</div>
+      ${r.showSim?simHTML():""}
+      <div style="margin-top:32px"><button class="btn-cta" onclick="openForm()">${r.cta}</button></div>
+      <button class="btn-restart" onclick="restart()">↩ Refazer diagnóstico</button>
+      <p class="disclaimer">OAB/SP 466.769 — Moreira &amp; Gudjenian Advocacia<br>Esta simulação é ilustrativa e não substitui assessoria jurídica individualizada.</p>
+    </div>`;
+    if(_simRendaStr&&document.getElementById("simRenda")){
+      document.getElementById("simRenda").value=_simRendaStr;
+      document.getElementById("simVenal").value=_simVenalStr;
+      calcSim();
+    }
+  }
+  else if(phase==="form"){
+    app.innerHTML=`<div class="fade-up">
+      <div class="form-box">
+        <p class="form-title">Fale com uma especialista</p>
+        <p class="form-sub">Preencha seus dados para receber uma análise patrimonial personalizada e gratuita. Nossa equipe entrará em contato em até 24 horas.</p>
+        <input class="form-input" id="fNome" type="text" placeholder="Seu nome completo"/>
+        <input class="form-input" id="fTel" type="tel" placeholder="WhatsApp com DDD"/>
+        <input class="form-input" id="fEmail" type="email" placeholder="E-mail (opcional)"/>
+        <div class="lgpd-box">
+          <input type="checkbox" id="lgpdCheck"/>
+          <span class="lgpd-text">
+            <strong>Autorização de uso de dados (LGPD)</strong><br>
+            Autorizo a <strong>Moreira &amp; Gudjenian Advocacia</strong> a coletar e utilizar meus dados (nome, telefone e e-mail) para contato comercial e envio de informações sobre serviços jurídicos. Você pode solicitar a exclusão dos seus dados a qualquer momento pelo WhatsApp <strong>(11) 98856-5898</strong>. Dados não serão compartilhados com terceiros.
+          </span>
+        </div>
+        <button class="btn-cta" id="btnSubmit" onclick="submitForm()" disabled>Solicitar análise gratuita →</button>
+        <div class="sync-status" id="syncStatus"></div>
+      </div>
+      <button class="btn-restart" onclick="phase='result';render()">← Voltar ao diagnóstico</button>
+    </div>`;
+    document.getElementById("lgpdCheck").addEventListener("change",function(){
+      document.getElementById("btnSubmit").disabled=!this.checked;
+    });
+  }
+  else if(phase==="done"){
+    app.innerHTML=`<div class="fade-up">
+      <div class="success-box">
+        <div class="success-icon">◈</div>
+        <p class="success-title">Obrigada, ${_nome.split(" ")[0]}.</p>
+        <p class="success-text">Sua solicitação foi recebida com sucesso.<br>Nossa equipe analisará seu perfil e entrará em contato em breve pelo WhatsApp informado.<br><br><span style="color:var(--gold);font-weight:500">Moreira &amp; Gudjenian Advocacia</span></p>
+      </div>
+      <button class="btn-restart" onclick="restart()">↩ Novo diagnóstico</button>
+      <p class="disclaimer">OAB/SP 466.769 — Moreira &amp; Gudjenian Advocacia</p>
+    </div>`;
+  }
+}
+
+// ACTIONS
+function pick(i){ const o=steps[cur].opts[i]; selVal=o.v; selLabel=o.l; render(); }
+function goNext(){
+  if(selVal===null)return;
+  answers[steps[cur].id]=selVal; selVal=null; selLabel=null;
+  if(cur<steps.length-1){cur++;render();}
+  else{phase="result";render();}
+}
+function goBack(){ if(cur===0)return; cur--; selVal=null; selLabel=null; render(); }
+function openForm(){ phase="form"; render(); }
+
+async function submitForm(){
+  const nome=document.getElementById("fNome")?.value?.trim();
+  const tel=document.getElementById("fTel")?.value?.trim();
+  const email=document.getElementById("fEmail")?.value?.trim()||"";
+  if(!nome||!tel){ alert("Por favor, preencha nome e WhatsApp."); return; }
+  _nome=nome;
+  document.getElementById("btnSubmit").disabled=true;
+  const rk=resultKey();
+  const lead=db.add({
+    nome,telefone:tel,email,
+    diagnostico:rk,diagnosticoLabel:RESULTS[rk].tag,
+    rendaSimulada:_simRendaStr?`R$ ${_simRendaStr}`:"",
+    economiaMensal:_simEcoMes,economiaAnual:_simEcoAno,
+    lgpdConsent:true,source:window.location.href,
+  });
+  // Envia para Sheets (não bloqueia o fluxo)
+  const statusEl=document.getElementById("syncStatus");
+  sendToSheets(lead,statusEl);
+  // WhatsApp
+  const msg=encodeURIComponent(
+    `Olá! Fiz o Diagnóstico Patrimonial no site da MMG Advogados.\n\n`+
+    `*Nome:* ${nome}\n*WhatsApp:* ${tel}${email?`\n*E-mail:* ${email}`:""}\n*Diagnóstico:* ${RESULTS[rk].tag}`+
+    `${_simRendaStr?`\n*Renda simulada:* R$ ${_simRendaStr}`:""}`+
+    `${_simEcoMes?`\n*Economia estimada:* ${_simEcoMes}/mês`:"" }\n\nGostaria de agendar uma análise personalizada.`
+  );
+  setTimeout(()=>window.open(`https://wa.me/${WHATSAPP}?text=${msg}`,"_blank"),400);
+  setTimeout(()=>{phase="done";render();},1800);
+}
+
+function restart(){
+  cur=0;answers={};selVal=null;selLabel=null;
+  phase="steps";_nome="";_simRendaStr="";_simVenalStr="";_simEcoMes="";_simEcoAno="";
+  render();
+}
+
+// ADMIN
+function openAdmin(){
+  const panel=document.getElementById("adminPanel");
+  panel.style.display="block";
+  const saved=getSheetsUrl();
+  if(saved)document.getElementById("sheetsUrl").value=saved;
+  document.getElementById("sheetsUrl").addEventListener("input",function(){setSheetsUrl(this.value);});
+  renderStats();renderTable();
+}
+function closeAdmin(){ document.getElementById("adminPanel").style.display="none"; }
+function renderStats(){
+  const l=db.load(),hoje=new Date().toDateString();
+  const holding=l.filter(x=>x.diagnostico&&x.diagnostico.includes("holding")).length;
+  const hj=l.filter(x=>new Date(x.createdAt).toDateString()===hoje).length;
+  const synced=l.filter(x=>x.sentToSheets).length;
+  document.getElementById("adminStats").innerHTML=`
+    <div class="stat-card"><div class="stat-num">${l.length}</div><div class="stat-label">Total leads</div></div>
+    <div class="stat-card"><div class="stat-num">${holding}</div><div class="stat-label">Indicados holding</div></div>
+    <div class="stat-card"><div class="stat-num">${hj}</div><div class="stat-label">Hoje</div></div>
+    <div class="stat-card"><div class="stat-num">${synced}/${l.length}</div><div class="stat-label">Sincron. Sheets</div></div>
+  `;
+}
+function renderTable(){
+  const q=(document.getElementById("adminSearch")?.value||"").toLowerCase();
+  let leads=db.load();
+  if(q) leads=leads.filter(l=>(l.nome||"").toLowerCase().includes(q)||(l.telefone||"").includes(q)||(l.diagnosticoLabel||"").toLowerCase().includes(q)||(l.email||"").toLowerCase().includes(q));
+  if(!leads.length){ document.getElementById("leadsTable").innerHTML=`<div class="empty-state">Nenhum lead cadastrado ainda.</div>`; return; }
+  const rows=leads.map(l=>{
+    const d=new Date(l.createdAt),dt=d.toLocaleDateString("pt-BR")+" "+d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+    const sync=l.sentToSheets?`<span class="sheets-badge">✓ Sheets</span>`:`<span class="sheets-badge pending">pendente</span>`;
+    return `<tr>
+      <td>${dt}</td>
+      <td><strong style="color:#DDD">${l.nome||"—"}</strong></td>
+      <td>${l.telefone||"—"}</td>
+      <td style="color:#777">${l.email||"—"}</td>
+      <td><span class="tag-badge tag-${l.diagnostico}">${RESULTS[l.diagnostico]?.icon||""} ${l.diagnostico}</span></td>
+      <td style="color:#888">${l.rendaSimulada||"—"}</td>
+      <td style="color:#5A9">${l.economiaMensal||"—"}</td>
+      <td>${sync}</td>
+    </tr>`;
+  }).join("");
+  document.getElementById("leadsTable").innerHTML=`<table class="leads-table">
+    <thead><tr><th>Data</th><th>Nome</th><th>WhatsApp</th><th>E-mail</th><th>Diagnóstico</th><th>Renda</th><th>Economia/mês</th><th>Sheets</th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table>`;
+}
+function exportCSV(){
+  const leads=db.load();
+  if(!leads.length){alert("Nenhum lead para exportar.");return;}
+  const h=["Data","Nome","Telefone","Email","Diagnostico","Label","Renda Simulada","Economia Mensal","Economia Anual","LGPD","Sheets","Origem"];
+  const r=leads.map(l=>[new Date(l.createdAt).toLocaleString("pt-BR"),`"${(l.nome||"").replace(/"/g,'""')}"`,l.telefone||"",l.email||"",l.diagnostico||"",`"${(l.diagnosticoLabel||"").replace(/"/g,'""')}"`,l.rendaSimulada||"",l.economiaMensal||"",l.economiaAnual||"",l.lgpdConsent?"Sim":"Não",l.sentToSheets?"Sim":"Não",l.source||""].join(","));
+  const csv="﻿"+[h.join(","),...r].join("\n");
+  const a=document.createElement("a");
+  a.href="data:text/csv;charset=utf-8,"+encodeURIComponent(csv);
+  a.download=`mmg_leads_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+}
+function exportJSON(){
+  const leads=db.load();
+  if(!leads.length){alert("Nenhum lead para exportar.");return;}
+  const a=document.createElement("a");
+  a.href="data:application/json;charset=utf-8,"+encodeURIComponent(JSON.stringify(leads,null,2));
+  a.download=`mmg_leads_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+}
+function clearLeads(){
+  if(!confirm("Apagar todos os leads? Esta ação não pode ser desfeita."))return;
+  localStorage.removeItem(DB_KEY);
+  renderStats();renderTable();
+}
+
+document.addEventListener("keydown",e=>{ if(e.ctrlKey&&e.shiftKey&&e.key==="A") openAdmin(); });
+if(window.location.hash==="#admin") openAdmin();
+render();
+</script>
+</body>
+</html>
